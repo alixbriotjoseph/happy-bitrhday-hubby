@@ -1,0 +1,188 @@
+
+
+
+/*WHY U TRYNA GO THERE BRO*/
+:root {
+    --text-color:hsl(120,0%,13%);
+}
+@font-face {
+    font-family: 'alix1';
+    src: url('fonts/alix1.woff') format('woff'),
+        url('fonts/alix1.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'alix3';
+    src: url('fonts/alix3.woff') format('woff'),
+        url('fonts/alix3.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'alix4';
+    src: url('fonts/alix4.woff') format('woff'),
+        url('fonts/alix4.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Estrella-Early';
+    src: url('fonts/Estrella-Early.woff') format('woff'),
+        url('fonts/Estrella-Early.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+
+body{
+    height: 100%;
+    font-size: 120%;
+    line-height: 1.4;
+  
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    overflow-x: hidden;
+    background-image: url(images/bebou.jpg); 
+    background-repeat: no-repeat;
+    background-size:70%;
+    background-attachment: fixed;
+    background-position: center -30px;
+}
+
+.underlined {
+    background: url(images/wacky-line.svg) no-repeat 0 100%;
+}
+
+
+
+.sticky-title {
+    font-family: 'Estrella-Early';
+    position: relative;  
+    top: 0;  
+    font-size: 150px; 
+    text-align: center;    
+    z-index: 10;  
+      -moz-text-fill-color: rgb(255, 255, 255);
+        -webkit-text-fill-color:  rgb(255, 255, 255);
+        -moz-text-stroke-color: var(--text-color);
+        -webkit-text-stroke-color: var(--text-color);
+        -moz-text-stroke-width: .1em;
+        -webkit-text-stroke-width: .1em;
+        paint-order: stroke fill;         
+}
+
+
+
+
+
+
+
+
+
+.surrounded { position: relative; }
+/* ::before est utilisé pour introduire un “pseudo-élément”, qui peut avoir un contenu et des propriétés d’affichage */
+.surrounded::before {
+    content: url(images/wacky-ellipsis.svg);
+    position: absolute;
+    display: block;
+    width: 110%;
+    height: 100%;
+    left: 50%;
+    top: 25%;
+    transform: translate(-50%, -50%);
+    text-indent: 0;
+}
+
+
+
+
+
+
+@supports ( (-webkit-text-stroke-color: var(--text-color)) and (-webkit-text-fill-color: white) ) or (
+        (-moz-text-stroke-color: var(--text-color)) and (-moz-text-fill-color: white) ) {
+    .contour {
+        -moz-text-fill-color: rgb(255, 255, 255);
+        -webkit-text-fill-color:  rgb(255, 255, 255);
+        -moz-text-stroke-color: var(--text-color);
+        -webkit-text-stroke-color: var(--text-color);
+        -moz-text-stroke-width: .1em;
+        -webkit-text-stroke-width: .1em;
+        paint-order: stroke fill; /* ordre des éléments (pour que le contour soit tracé avant le texte, afin que le texte se superpose au tracé) */
+    }
+}
+
+
+blockquote{
+    max-width: 25em;
+    color: var(--text-color);
+    /* font-size “responsive”,
+    grâce à calc(), qui permet de faire des calculs (aditions, soustractions,multiplications…)
+    et à l’unité vw (pourcentage de la largeur de fenêtre du navigateur) */
+    font-size: calc(1.5vw + 1em);
+}
+
+
+/* sélectionne tous les <span> qui suivent un <span>  */
+span + span {
+    text-indent: 2em;
+    justify-content:flex-end;
+}
+
+.block {
+    display: block;
+    max-width: 22em;
+    line-height: 1.2;
+    font-family: 'alix4';
+    color: rgb(144, 30, 62);
+}
+.light{
+    line-height: 1.4;
+    max-width: 30em;
+    margin-bottom: 1em;
+    font-size: 1.6rem;
+    color: rgb(144, 30, 62);
+    font-family: 'alix3';
+    
+}
+
+strong {
+    /* en capitales */
+    text-transform: uppercase;
+    padding-left: 2em;
+    font-size: 1.75em;
+    max-width: 16em;
+    margin-top: 1em;
+    color: rgb(144, 30, 62);
+    font-family: 'alix1';
+}
+.footer-signature {
+    position: relative;
+    height: 500px; /* espace pour qu'elle apparaisse */
+  }
+  
+  .signature {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    margin: 0 auto;
+    right: 0;
+    width: 400px;
+    max-width: 90vw;
+    height: auto;
+    z-index: -1;
+  }
+
+@media (max-width:35rem){
+    /* diminution du corps de <stong> en mode mobile */
+    strong { font-size: 1.25em}
+}
+
+
+
+
